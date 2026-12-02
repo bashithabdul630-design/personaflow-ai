@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PersonaFlow AI | Next-Gen Marketing Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <a class="brand" href="#"><span class="brand-mark">P</span><span>PersonaFlow AI</span></a>
+        <nav aria-label="Main navigation">
+          <a class="nav-item active" href="#studio"><i data-lucide="sparkles"></i><span>GenAI Studio</span></a>
+          <a class="nav-item" href="#customers"><i data-lucide="users-round"></i><span>Personas & Data</span></a>
+          <a class="nav-item" href="#campaigns"><i data-lucide="megaphone"></i><span>Campaign Concepts</span></a>
+          <a class="nav-item" href="#analytics"><i data-lucide="line-chart"></i><span>AI Predictions</span></a>
+          <a class="nav-item" href="#compliance"><i data-lucide="shield-check"></i><span>Brand Compliance</span></a>
+          <a class="nav-item" href="http://localhost:8501" target="_blank" style="background:#1d4c3e; color:#ffd56b;"><i data-lucide="layout-dashboard"></i><span>Streamlit App ↗</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="api-status-badge" id="api-status-trigger" title="Configure Gemini GenAI API Key">
+            <span class="status-indicator" id="api-dot"></span>
+            <span id="api-status-text">Using Smart Engine</span>
+            <i data-lucide="sliders-horizontal" style="width:13px; margin-left:auto;"></i>
+          </div>
+          <button class="nav-item" id="settings-button" title="GenAI Engine & Settings"><i data-lucide="settings-2"></i><span>Engine Settings</span></button>
+          <div class="profile">
+            <div class="avatar avatar-amber">JM</div>
+            <div><strong>Jordan Miles</strong><small>Growth Marketing Lead</small></div>
+            <i data-lucide="chevrons-up-down"></i>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Enterprise Generative Marketing</p>
+            <h1>Creative Studio</h1>
+          </div>
+          <div class="top-actions">
+            <button class="genai-model-badge" id="topbar-model-badge" title="Configure LLM Model Provider">
+              <i data-lucide="cpu"></i>
+              <span id="top-model-name">Gemini 2.5 / Smart LLM</span>
+            </button>
+            <button class="btn-primary-action" id="export-campaign-btn">
+              <i data-lucide="share-2"></i> Export Package
+            </button>
+            <button class="icon-button" id="notification-btn" title="Activity Feed">
+              <i data-lucide="bell"></i>
+              <span class="notification-dot"></span>
+            </button>
+          </div>
+        </header>
+
+        <section class="page-content" id="studio">
+          <div class="intro-row">
+            <div>
+              <h2>Synthesize deeply personal creative in seconds.</h2>
+              <p>Harness Generative AI & Predictive Analytics to turn verified intent into multi-channel campaigns.</p>
+            </div>
+            <div class="header-badges">
+              <span class="secure-badge"><i data-lucide="shield-check"></i> 100% Consented Signals</span>
+            </div>
+          </div>
+
+          <!-- Studio Configuration Grid -->
+          <div class="workspace-grid">
+            <!-- 01. Campaign Brief & Controls -->
+            <section class="panel brief-panel">
+              <div class="panel-heading">
+                <div>
+                  <p class="step">01 / CAMPAIGN BRIEF & PROMPT PARAMS</p>
+                  <h3>Set the creative direction</h3>
+                </div>
+                <button class="icon-button subtle" id="preset-briefs-btn" title="Quick Campaign Templates">
+                  <i data-lucide="sparkles"></i>
+                </button>
+              </div>
+
+              <div class="field-grid">
+                <label>
+                  Campaign Goal
+                  <select id="goal">
+                    <option value="winback">Bring a customer back (Winback)</option>
+                    <option value="launch">Introduce a new product line</option>
+                    <option value="loyalty">Reward loyalty & VIP perks</option>
+                    <option value="upsell">Cross-sell related accessories</option>
+                  </select>
+                </label>
+                <label>
+                  Brand Voice
+                  <select id="voice">
+                    <option value="encouraging">Warm & Encouraging</option>
+                    <option value="confident">Confident & Direct</option>
+                    <option value="playful">Playful & Witty</option>
+                    <option value="premium">Sophisticated & Premium</option>
+                  </select>
+                </label>
+              </div>
+
+              <!-- AI Sliders & Localization -->
+              <div class="tone-controls-box">
+                <div class="tone-header">
+                  <span>AI PROMPT & LANGUAGE CALIBRATION</span>
+                  <span id="tone-summary">Urgency: Balanced · Temp: 0.7</span>
+                </div>
+                <div class="tone-sliders-grid">
+                  <div class="slider-group">
+                    <div class="slider-label-row">
+                      <span>Urgency Level</span>
+                      <span class="val" id="urgency-val">Medium</span>
+                    </div>
+                    <input type="range" id="urgency-slider" min="1" max="3" value="2" step="1" />
+                  </div>
+                  <div class="slider-group">
+                    <div class="slider-label-row">
+                      <span>Creativity (Temp)</span>
+                      <span class="val" id="temp-val">0.7</span>
+                    </div>
+                    <input type="range" id="temp-slider" min="0.2" max="1.0" value="0.7" step="0.1" />
+                  </div>
+                </div>
+                <label style="margin-top:10px; margin-bottom:0;">
+                  Target Language / Cultural Adaptation
+                  <select id="language-select">
+                    <option value="English">English (Global Default)</option>
+                    <option value="Hindi">Hindi (हिंदी)</option>
+                    <option value="Spanish">Spanish (Español)</option>
+                    <option value="French">French (Français)</option>
+                    <option value="German">German (Deutsch)</option>
+                    <option value="Japanese">Japanese (日本語)</option>
+                  </select>
+                </label>
+              </div>
+
+              <label>
+                Product or Offer Incentive
+                <input id="offer" value="20% off Trail Running Shoes" placeholder="e.g. Free shipping on orders over $50" />
+              </label>
+
+              <label>
+                Creative Direction & Guidance
+                <textarea id="direction" rows="2" placeholder="Provide extra instructions for the LLM...">Celebrate the next adventure. Keep it personal, practical, and gently motivating.</textarea>
+              </label>
+
+              <!-- AI Quick Copilot Refiner Buttons -->
+              <div style="margin-bottom:14px;">
+                <span style="font-size:11px; font-weight:700; color:var(--green); letter-spacing:0.5px; display:block; margin-bottom:6px;">⚡ AI COPILOT QUICK SHIFTS</span>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="copilot-chip" data-shift="urgency"><i data-lucide="flame"></i> Urgency & FOMO</button>
+                  <button class="copilot-chip" data-shift="luxury"><i data-lucide="gem"></i> VIP Luxury</button>
+                  <button class="copilot-chip" data-shift="concise"><i data-lucide="scissors"></i> Shorter & Punchier</button>
+                  <button class="copilot-chip" data-shift="eco"><i data-lucide="leaf"></i> Eco & Sustainable</button>
+                </div>
+              </div>
+
+              <button class="generate-button" id="generate">
+                <i data-lucide="wand-sparkles"></i> Generate Tailored Concepts
+              </button>
+            </section>
+
+            <!-- 02. Customer Context & Intent Signals -->
+            <section class="panel customer-panel" id="customers">
+              <div class="panel-heading">
+                <div>
+                  <p class="step">02 / CUSTOMER PERSONA CONTEXT</p>
+                  <h3>Target Profile & Intent Signals</h3>
+                </div>
+                <div style="display:flex; gap:6px;">
+                  <button class="text-button" id="new-customer-btn"><i data-lucide="plus"></i> Custom</button>
+                  <button class="text-button" id="switch-customer">Switch <i data-lucide="arrow-right"></i></button>
+                </div>
+              </div>
+
+              <div class="customer-card">
+                <img id="customer-photo" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=85" alt="Customer Profile" />
+                <div>
+                  <div class="name-line">
+                    <h3 id="customer-name">Aisha Khan</h3>
+                    <span class="status"><i data-lucide="check"></i> Consented</span>
+                  </div>
+                  <p id="customer-meta">Returning customer · Pune, India</p>
+                  <div class="chip-row" id="interests-chips">
+                    <span class="chip" id="interest-one">Trail running</span>
+                    <span class="chip" id="interest-two">Weekend outdoors</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="signal-grid">
+                <div>
+                  <span>Latest Signal</span>
+                  <strong id="last-signal">Viewed trail shoes</strong>
+                  <small id="signal-time">18 minutes ago</small>
+                </div>
+                <div>
+                  <span>Propensity to Buy</span>
+                  <strong id="customer-propensity" style="color:var(--green);">91% (High Intent)</strong>
+                  <small>Predictive model</small>
+                </div>
+                <div>
+                  <span>Current Sentiment</span>
+                  <strong id="customer-mood">Motivated</strong>
+                  <small>Based on clickstream</small>
+                </div>
+              </div>
+
+              <div class="reason-box">
+                <i data-lucide="lightbulb"></i>
+                <p id="reason-copy">
+                  <strong>GenAI Recommendation Rationale:</strong><br />
+                  Aisha compared two trail styles and saved one for later. A timely, useful nudge fits her active purchase intent.
+                </p>
+              </div>
+
+              <div class="customer-panel-actions">
+                <button class="privacy-button" id="privacy">
+                  <i data-lucide="lock-keyhole"></i> View privacy & signal audit
+                </button>
+                <button class="text-button" id="sandbox-open-btn">
+                  <i data-lucide="bot"></i> Live Chat Simulation
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <!-- 03. Multi-Channel Generated AI Concepts -->
+          <section class="creation-section" id="campaigns">
+            <div class="section-header">
+              <div>
+                <p class="step">03 / MULTI-CHANNEL GENERATED CONCEPTS</p>
+                <h2>Review, Customize & Approve</h2>
+              </div>
+              <div class="variant-control">
+                <span>Angle:</span>
+                <div class="variant-pills">
+                  <button class="variant active" data-variant="1" title="Inspirational / Storytelling">1: Inspirational</button>
+                  <button class="variant" data-variant="2" title="Value / Benefit Focused">2: Value-Driven</button>
+                  <button class="variant" data-variant="3" title="Urgency / FOMO">3: Urgent Action</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="concept-grid">
+              <!-- Email Concept -->
+              <article class="concept-card primary-concept" id="email-concept-card">
+                <div class="card-label">
+                  <span><i data-lucide="mail"></i> PERSONALIZED EMAIL</span>
+                  <div class="card-actions-top">
+                    <button class="copy-btn" data-target="email" title="Copy Email Copy"><i data-lucide="copy"></i></button>
+                    <button class="favorite" title="Save to Favorites"><i data-lucide="heart"></i></button>
+                  </div>
+                </div>
+                <p class="subject-label">SUBJECT LINE</p>
+                <h3 id="email-subject">Aisha, your next trail is calling</h3>
+                <div class="copy-divider"></div>
+                <p class="body-copy" id="email-body">You were exploring shoes built for uneven paths. Your next run deserves the kind of comfort that lets you forget your feet and enjoy the view. Take 20% off your pair of Trail Runners today.</p>
+                <div class="card-footer">
+                  <span class="personal-note" id="email-footer-note"><i data-lucide="sparkles"></i> Synthesized for Aisha Khan</span>
+                  <button class="text-button edit-copy"><i data-lucide="pencil"></i> Edit</button>
+                </div>
+              </article>
+
+              <!-- Web Banner Concept -->
+              <article class="concept-card visual-concept" id="web-concept-card">
+                <div class="card-label">
+                  <span><i data-lucide="monitor-smartphone"></i> DYNAMIC WEB HERO</span>
+                  <div class="card-actions-top">
+                    <button class="copy-btn" data-target="web" title="Copy Web Copy"><i data-lucide="copy"></i></button>
+                    <button class="favorite" title="Save to Favorites"><i data-lucide="heart"></i></button>
+                  </div>
+                </div>
+                <div class="ad-preview">
+                  <img id="web-banner-img" src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=900&q=85" alt="Creative Ad Visual" />
+                  <div>
+                    <p id="web-eyebrow">MADE FOR THE MILES AHEAD</p>
+                    <h3 id="web-headline">Move with the trail.</h3>
+                    <button id="web-cta-btn">Explore trail runners <i data-lucide="arrow-up-right"></i></button>
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <span class="personal-note"><i data-lucide="sparkles"></i> Contextually matched banner</span>
+                  <button class="text-button edit-copy"><i data-lucide="pencil"></i> Edit</button>
+                </div>
+              </article>
+
+              <!-- Conversational AI Concept -->
+              <article class="concept-card chat-concept" id="chat-concept-card">
+                <div class="card-label">
+                  <span><i data-lucide="message-circle"></i> CONVERSATIONAL AI AGENT</span>
+                  <div class="card-actions-top">
+                    <button class="copy-btn" data-target="chat" title="Copy Chat Copy"><i data-lucide="copy"></i></button>
+                    <button class="favorite" title="Save to Favorites"><i data-lucide="heart"></i></button>
+                  </div>
+                </div>
+                <div class="mini-chat">
+                  <div class="chat-bubble ai">
+                    <span class="mini-icon"><i data-lucide="sparkles"></i></span>
+                    <p id="chat-copy">Hi Aisha! Those trail shoes caught your eye. Want help choosing between the two styles you viewed?</p>
+                  </div>
+                  <div class="quick-replies" id="chat-quick-replies">
+                    <button class="qr-btn">Compare styles</button>
+                    <button class="qr-btn">Find my size</button>
+                    <button class="qr-btn">Check reviews</button>
+                  </div>
+                </div>
+                <div class="chat-interactive-launcher">
+                  <button class="btn-test-chat" id="test-chat-btn"><i data-lucide="message-square-code"></i> Launch Live Chat Sandbox</button>
+                </div>
+                <div class="card-footer">
+                  <span class="personal-note"><i data-lucide="shield-check"></i> Zero hallucination guardrails</span>
+                  <button class="text-button edit-copy"><i data-lucide="pencil"></i> Edit</button>
+                </div>
+              </article>
+            </div>
+
+            <!-- AI Performance & Predictive Analytics Section -->
+            <div id="analytics" style="margin-top:24px;">
+              <p class="step">04 / AI PERFORMANCE FORECASTER & COMPLIANCE</p>
+              <div class="compliance-scorecard" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="compliance-item">
+                  <small>Predicted Open Rate</small>
+                  <strong id="pred-open-rate" style="color:var(--green);">48.5%</strong>
+                </div>
+                <div class="compliance-item">
+                  <small>Predicted CTR</small>
+                  <strong id="pred-ctr" style="color:var(--green);">6.8%</strong>
+                </div>
+                <div class="compliance-item">
+                  <small>Sentiment Match</small>
+                  <strong id="brand-score">99% Positive</strong>
+                </div>
+                <div class="compliance-item">
+                  <small>Consent Guardrail</small>
+                  <strong id="consent-score"><i data-lucide="shield-check" style="width:14px; display:inline;"></i> Passed</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Visual Prompt Generator Box -->
+            <div style="background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 18px; margin-top:16px; display:flex; justify-content:space-between; align-items:center; gap:16px;">
+              <div>
+                <span style="font-size:10px; font-weight:700; color:var(--muted); letter-spacing:0.8px; text-transform:uppercase;">🎨 AI Image Prompt (Imagen / DALL-E)</span>
+                <p id="ai-img-prompt-text" style="font-size:12.5px; margin:4px 0 0 0; color:#3b4d46; font-style:italic;">Cinematic commercial photography of athlete running on scenic mountain trail during golden hour sunrise, photorealistic 8k.</p>
+              </div>
+              <button class="help-button" id="copy-img-prompt-btn" style="white-space:nowrap;"><i data-lucide="copy"></i> Copy Prompt</button>
+            </div>
+
+            <!-- Approval Bar -->
+            <div class="approval-bar">
+              <div>
+                <div class="approval-icon"><i data-lucide="badge-check"></i></div>
+                <div>
+                  <strong>Human Judgment Stays in the Loop</strong>
+                  <p>Inspect, refine or adjust any generated copy before publishing.</p>
+                </div>
+              </div>
+              <div class="approval-actions">
+                <button class="secondary-action" id="refine"><i data-lucide="sliders-horizontal"></i> Refine Prompt</button>
+                <button class="approve-button" id="approve"><i data-lucide="send"></i> Approve & Deploy</button>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- Privacy Signals Modal -->
+    <div class="modal-backdrop" id="privacy-modal">
+      <section class="modal">
+        <button class="modal-close icon-button" id="close-privacy-modal" title="Close"><i data-lucide="x"></i></button>
+        <p class="step">DATA TRANSPARENCY & SIGNALS</p>
+        <h2 id="modal-customer-title">Signals used for Aisha</h2>
+        <p>PersonaFlow AI strictly respects consumer privacy and leverages only opted-in, first-party data points.</p>
+        <ul id="privacy-signal-list">
+          <li>Recently viewed: Trail Running Shoes</li>
+          <li>Saved product: Ridge Trail Runner</li>
+          <li>Channel affinity: High email engagement</li>
+          <li>Customer intent: Outdoor & fitness</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Settings & Gemini API Key Modal -->
+    <div class="modal-backdrop" id="settings-modal">
+      <section class="modal modal-large">
+        <button class="modal-close icon-button" id="close-settings-modal" title="Close"><i data-lucide="x"></i></button>
+        <p class="step">GENAI ENGINE CONFIGURATION</p>
+        <h2>Configure AI Model</h2>
+        <p>Connect your <strong>Google Gemini API Key</strong> to generate live omnichannel marketing concepts via Gemini 2.5 Flash / Pro models in real time.</p>
+        
+        <label style="margin-top: 16px;">
+          Google Gemini API Key
+          <input type="password" id="gemini-api-key-input" placeholder="AIzaSy..." />
+        </label>
+        
+        <label>
+          AI Model
+          <select id="gemini-model-select">
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recommended - Ultra Fast)</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Deep Reasoning)</option>
+            <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+          </select>
+        </label>
+
+        <div style="background:#f0f8f4; border:1px solid #d3eade; border-radius:6px; padding:12px; font-size:12px; color:#274a3b; margin-bottom:16px;">
+          <i data-lucide="info" style="width:14px; vertical-align:middle; margin-right:4px;"></i>
+          <strong>Privacy note:</strong> Your API key is stored locally in your browser's <code>localStorage</code> and is never sent to any third-party server.
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px;">
+          <button class="text-button" id="clear-api-key-btn" style="color:var(--danger);"><i data-lucide="trash-2"></i> Clear Key</button>
+          <div style="display:flex; gap:8px;">
+            <button class="help-button" id="test-api-key-btn"><i data-lucide="check-circle-2"></i> Test Connection</button>
+            <button class="btn-primary-action" id="save-settings-btn"><i data-lucide="save"></i> Save Settings</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Live Chat Simulation Sandbox Modal -->
+    <div class="modal-backdrop" id="chat-sandbox-modal">
+      <section class="modal modal-large">
+        <button class="modal-close icon-button" id="close-chat-sandbox-modal" title="Close"><i data-lucide="x"></i></button>
+        <p class="step">INTERACTIVE TEST ENVIRONMENT</p>
+        <h2>Conversational AI Simulator</h2>
+        <p>Preview how PersonaFlow's conversational agent engages with <strong id="sandbox-customer-name">Aisha Khan</strong> based on current intent signals.</p>
+
+        <div class="chat-sandbox-messages" id="sandbox-messages">
+          <div class="sandbox-msg ai">
+            <div class="sandbox-msg-bubble" id="sandbox-initial-greeting">
+              Hi Aisha! Those trail shoes caught your eye. Want help choosing between the two styles you viewed?
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-sandbox-input-row">
+          <input type="text" id="sandbox-user-input" placeholder="Type a message as the customer (e.g. Do they run true to size?)..." />
+          <button id="sandbox-send-btn"><i data-lucide="send"></i></button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Add Custom Customer Modal -->
+    <div class="modal-backdrop" id="customer-create-modal">
+      <section class="modal">
+        <button class="modal-close icon-button" id="close-customer-modal" title="Close"><i data-lucide="x"></i></button>
+        <p class="step">CREATE PERSONA</p>
+        <h2>Add Custom Customer Context</h2>
+        <div style="display:grid; gap:10px; margin-top:14px;">
+          <label>Full Name <input id="new-cust-name" placeholder="e.g. Priya Sharma" /></label>
+          <label>Location & Tier <input id="new-cust-meta" placeholder="e.g. VIP Member · Delhi, India" /></label>
+          <label>Interest 1 <input id="new-cust-one" placeholder="e.g. Marathon Training" /></label>
+          <label>Interest 2 <input id="new-cust-two" placeholder="e.g. Hydration Packs" /></label>
+          <label>Last Signal <input id="new-cust-signal" placeholder="e.g. Added Pro Carbon Runner to Cart" /></label>
+          <label>Preferred Channel
+            <select id="new-cust-channel">
+              <option>Email</option>
+              <option>Web</option>
+              <option>Chat</option>
+            </select>
+          </label>
+          <button class="generate-button" id="save-new-customer-btn"><i data-lucide="user-plus"></i> Save & Tailor Concepts</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Campaign Export Modal -->
+    <div class="modal-backdrop" id="export-modal">
+      <section class="modal modal-large">
+        <button class="modal-close icon-button" id="close-export-modal" title="Close"><i data-lucide="x"></i></button>
+        <p class="step">CAMPAIGN HANDOFF</p>
+        <h2>Export Campaign Package</h2>
+        <p>Copy your generated assets formatted for direct import into Klaviyo, Braze, Iterable, or Web CMS.</p>
+        <textarea id="export-text-area" rows="10" readonly style="width:100%; font-family:monospace; font-size:12px;"></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+          <button class="help-button" id="copy-export-json"><i data-lucide="copy"></i> Copy JSON</button>
+          <button class="btn-primary-action" id="copy-export-markdown"><i data-lucide="file-text"></i> Copy Markdown</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
